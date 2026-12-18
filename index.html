@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAMBRAND — Премиальная техника и посуда</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F3EE;
+    --text: #141414;
+    --muted: #6E6A63;
+    --black: #0F0F0F;
+    --gold: #C5A059;
+    --gold-light: #E5D3A7;
+    --card: #FFFFFF;
+    --border: #E2DDD5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+
+  .topbar {
+    background: var(--black); color: var(--gold-light);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    text-align: center; padding: 10px 15px;
+    border-bottom: 1px solid rgba(197,160,89,0.35);
+  }
+
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 5%; border-bottom: 1px solid var(--gold);
+    position: sticky; top: 0; background: rgba(15,15,15,0.96);
+    backdrop-filter: blur(10px); z-index: 100; gap: 16px; color: #fff;
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; letter-spacing: 0.16em; font-weight: 600; color: var(--gold-light); white-space: nowrap; }
+  nav { display: flex; gap: 26px; font-size: 14px; align-items: center; }
+  nav a { text-decoration: none; color: #EDE8DF; transition: color .2s; cursor: pointer; }
+  nav a:hover { color: var(--gold); }
+  .header-actions { display: flex; align-items: center; gap: 14px; }
+  .search-box {
+    padding: 9px 14px; border: 1px solid rgba(197,160,89,0.5); background: rgba(255,255,255,0.06);
+    color: #fff; font-family: inherit; font-size: 13px; width: 200px; outline: none;
+  }
+  .search-box::placeholder { color: #9c968c; }
+  .cart-btn {
+    background: var(--gold); color: var(--black); border: none;
+    padding: 10px 18px; border-radius: 30px; cursor: pointer;
+    font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    transition: background .25s;
+  }
+  .cart-btn:hover { background: var(--gold-light); }
+  .cart-count {
+    background: var(--black); color: var(--gold-light); border-radius: 50%;
+    width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr; min-height: 540px;
+    background: linear-gradient(135deg, #EAE4DA 0%, #D9D2C5 100%);
+    overflow: hidden; border-bottom: 1px solid var(--gold);
+  }
+  .hero-content { padding: 70px 8%; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 500; }
+  .hero h1 { font-size: 62px; line-height: 1.02; margin-bottom: 20px; font-weight: 400; color: var(--black); }
+  .hero p { color: var(--muted); max-width: 380px; margin-bottom: 32px; font-size: 15px; }
+  .btn-primary {
+    display: inline-block; width: fit-content; background: var(--black); color: var(--gold-light);
+    padding: 15px 28px; text-decoration: none; font-size: 12px; letter-spacing: 0.16em;
+    text-transform: uppercase; transition: all .3s; border: 1px solid var(--black);
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+  .hero-visual {
+    background: url('https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+    position: relative;
+  }
+  .hero-badge {
+    position: absolute; bottom: 30px; right: 30px; background: rgba(15,15,15,0.9);
+    border: 1px solid var(--gold); color: var(--gold-light);
+    padding: 18px 24px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  .features {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px; padding: 28px 5%; border-bottom: 1px solid var(--border); background: #fff;
+  }
+  .feature { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+  .feature strong { display: block; font-weight: 500; color: var(--black); }
+  .feature span { color: var(--muted); font-size: 12px; }
+
+  .brands-strip { padding: 28px 5%; text-align: center; border-bottom: 1px solid var(--border); background: #F0ECE4; }
+  .brands-strip p { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 500; }
+  .brand-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 30px; }
+  .brand-logos span { font-family: 'Cormorant Garamond', serif; font-size: 21px; letter-spacing: 0.08em; color: #2B2824; }
+
+  .catalog { padding: 60px 5%; }
+  .catalog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; flex-wrap: wrap; gap: 20px;}
+  .catalog-header h2 { font-size: 42px; font-weight: 400; color: var(--black); }
+  .sort-box { padding: 9px 14px; border: 1px solid var(--gold); background: #fff; font-family: inherit; font-size: 13px; cursor: pointer; color: var(--black); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .filter-btn {
+    border: 1px solid #D8D2C8; background: transparent; padding: 9px 18px;
+    border-radius: 30px; cursor: pointer; font-size: 13px; transition: all .2s; color: var(--text);
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--black); color: var(--gold-light); border-color: var(--gold); }
+
+  .brand-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .brand-btn {
+    border: 1px solid #D8D2C8; background: #fff; padding: 7px 14px;
+    border-radius: 20px; cursor: pointer; font-size: 12px; transition: all .2s;
+    font-family: 'Cormorant Garamond', serif; letter-spacing: 0.05em; color: var(--text);
+  }
+  .brand-btn.active, .brand-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+  .category-section { margin-bottom: 50px; }
+  .category-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 500; color: var(--black);
+    margin-bottom: 20px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--gold);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .category-title::before {
+    content: ''; display: inline-block; width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    cursor: pointer;
+    height: 100%;
+    overflow: hidden;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(0,0,0,0.10);
+    border-color: var(--gold);
+  }
+  .product-img {
+    width: 100%;
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .brand-tag {
+    position: absolute; top: 14px; left: 14px; background: rgba(15,15,15,0.9);
+    border: 1px solid var(--gold); color: var(--gold-light);
+    padding: 4px 10px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .product-info { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+  .product-info h3 { font-size: 16px; font-family: 'Inter', sans-serif; font-weight: 500; margin-bottom: 6px; color: var(--black); }
+  .product-info p { font-size: 12px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+  .product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+  .price { font-size: 17px; font-weight: 500; color: var(--black); }
+  .add-btn {
+    background: #F6F3EE; border: 1px solid var(--gold); color: var(--black);
+    width: 38px; height: 38px; cursor: pointer; font-size: 18px; transition: all .2s; border-radius: 50%;
+  }
+  .add-btn:hover { background: var(--black); color: var(--gold-light); border-color: var(--black); }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+    opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 300;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: auto; }
+  .modal {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%) scale(0.97);
+    width: 760px; max-width: 94%; max-height: 90vh; overflow-y: auto;
+    background: #fff; z-index: 301; border: 1px solid var(--gold);
+    opacity: 0; pointer-events: none; transition: all .3s;
+  }
+  .modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 24px; background: var(--black); color: var(--gold-light);
+    border-bottom: 1px solid var(--gold);
+  }
+  .modal-head h3 { font-size: 22px; }
+  .modal-close { background: none; border: none; color: var(--gold-light); font-size: 22px; cursor: pointer; }
+  .modal-body { padding: 24px; }
+  .modal-top { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+  .modal-img {
+    width: 300px; height: 230px; background-size: cover; background-position: center;
+    border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .modal-desc { flex: 1; min-width: 240px; }
+  .modal-desc .brand-tag-static {
+    display: inline-block; background: var(--black); color: var(--gold-light);
+    padding: 4px 10px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 10px; border: 1px solid var(--gold);
+  }
+  .modal-desc h2 { font-size: 30px; margin-bottom: 10px; color: var(--black); }
+  .modal-desc p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .modal-price { font-size: 24px; font-weight: 600; color: #9A7B3F; margin-bottom: 16px; }
+  .modal-add-btn {
+    background: var(--black); color: var(--gold-light); border: 1px solid var(--gold);
+    padding: 14px 26px; cursor: pointer; font-size: 13px; letter-spacing: 0.12em;
+    text-transform: uppercase; transition: all .25s;
+  }
+  .modal-add-btn:hover { background: var(--gold); color: var(--black); }
+
+  .specs-title {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 12px;
+  }
+  .specs-table { width: 100%; border-collapse: collapse; }
+  .specs-table tr { border-bottom: 1px solid var(--border); }
+  .specs-table td { padding: 10px 4px; font-size: 13px; }
+  .specs-table td:first-child { color: var(--muted); width: 40%; }
+  .specs-table td:last-child { color: var(--black); font-weight: 500; }
+
+  .promo {
+    margin: 20px 5% 60px; background: var(--black); color: #F6F3EE;
+    display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--gold);
+  }
+  .promo-text { padding: 60px 10%; display: flex; flex-direction: column; justify-content: center; }
+  .promo-text h2 { font-size: 44px; margin-bottom: 16px; font-weight: 400; color: var(--gold-light); }
+  .promo-text p { color: #B8B3A9; margin-bottom: 28px; }
+  .promo-img { background: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80') center/cover; min-height: 360px; }
+
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 200;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: auto; }
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; width: 440px; max-width: 100%; height: 100%;
+    background: #fff; z-index: 201; transform: translateX(100%);
+    transition: transform .35s cubic-bezier(.22,.61,.36,1); display: flex; flex-direction: column;
+    border-left: 2px solid var(--gold);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-head { padding: 24px; background: var(--black); color: var(--gold-light); display: flex; justify-content: space-between; align-items: center; }
+  .cart-head button { color: var(--gold-light); }
+  .cart-body { flex: 1; overflow-y: auto; padding: 24px; }
+  .cart-item { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .cart-footer { padding: 24px; border-top: 1px solid var(--gold); }
+  .total-row { display: flex; justify-content: space-between; font-size: 17px; font-weight: 500; margin-bottom: 16px; color: var(--black); }
+  .total-row span:last-child { color: #9A7B3F; font-weight: 600; }
+
+  .payment-methods { display: flex; gap: 10px; margin-bottom: 14px; }
+  .payment-option {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px; border: 1px solid #D8D2C8; cursor: pointer; font-size: 13px;
+    transition: all .2s; background: #FAF8F4; user-select: none;
+  }
+  .payment-option.active { border-color: var(--gold); background: var(--black); color: var(--gold-light); }
+
+  .checkout-btn {
+    width: 100%; background: var(--black); color: var(--gold-light); border: 1px solid var(--gold);
+    padding: 16px; cursor: pointer; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: all .25s;
+  }
+  .checkout-btn:hover { background: var(--gold); color: var(--black); }
+  .checkout-form input {
+    width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #D8D2C8;
+    background: #FAF8F4; font-family: inherit; font-size: 13px; outline: none;
+  }
+  .checkout-form input:focus { border-color: var(--gold); }
+
+  footer {
+    background: var(--black); color: #CFC9BE; padding: 50px 5%;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px;
+    border-top: 1px solid var(--gold);
+  }
+  footer .logo { color: var(--gold-light); }
+  footer strong { color: var(--gold); }
+  footer p { color: #9E988E; font-size: 13px; max-width: 320px; }
+
+  @media (max-width: 1100px) { nav { display: none; } }
+  @media (max-width: 960px) {
+    .hero, .promo { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .search-box { width: 140px; }
+  }
+  @media (max-width: 560px) {
+    .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .product-img { height: 110px; }
+    .product-info { padding: 8px; }
+    .product-info h3 { font-size: 11px; margin-bottom: 3px; }
+    .product-info p { font-size: 9px; margin-bottom: 6px; }
+    .price { font-size: 11px; }
+    .add-btn { width: 26px; height: 26px; font-size: 13px; }
+    .brand-tag { font-size: 8px; padding: 2px 5px; top: 6px; left: 6px; }
+    .hero h1 { font-size: 42px; }
+    .search-box { display: none; }
+    .modal-top { flex-direction: column; }
+    .modal-img { width: 100%; }
+    .category-title { font-size: 24px; }
+    .catalog { padding: 40px 3%; }
+    .filters { gap: 6px; }
+    .filter-btn { padding: 6px 10px; font-size: 11px; }
+    .brand-btn { padding: 5px 9px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Бесплатная доставка от 25 000 ₽ | Возврат 30 дней | Гарантия 2 года</div>
+
+<header>
+  <div class="logo">TAMBRAND</div>
+  <nav>
+    <a onclick="scrollToCatalog()">Каталог</a>
+    <a onclick="scrollToCatalog()">Бренды</a>
+    <a onclick="filterProducts('dishes')">Посуда</a>
+  </nav>
+  <div class="header-actions">
+    <input class="search-box" type="text" id="searchInput" placeholder="Поиск по бренду или модели..." oninput="renderFiltered()">
+    <button class="cart-btn" onclick="toggleCart(true)">
+      Корзина <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Коллекция TAMBRAND 2025</div>
+    <h1>Ритуалы,<br>отточенные<br>до деталей</h1>
+    <p>Техника и посуда мирового уровня для дома, где ценят тишину, вкус и безупречную эстетику.</p>
+    <a href="#catalog" class="btn-primary">Перейти в каталог →</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-badge">Smeg • Gorenje • Bosch • Xiaomi</div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">🚚 <div><strong>Бесплатная доставка</strong><span>при заказе от 25 000 ₽</span></div></div>
+  <div class="feature">🛡️ <div><strong>Гарантия 2 года</strong><span>на всю технику</span></div></div>
+  <div class="feature">🌿 <div><strong>Экодизайн</strong><span>энергоэффективность А++</span></div></div>
+  <div class="feature">🎧 <div><strong>Экспертная поддержка</strong><span>поможем с выбором</span></div></div>
+</section>
+
+<section class="brands-strip">
+  <p>Официальные представители мировых брендов</p>
+  <div class="brand-logos">
+    <span>Smeg</span><span>Gorenje</span><span>Bosch</span><span>Xiaomi</span>
+    <span>Samsung</span><span>LG</span><span>Philips</span><span>Kitfort</span>
+    <span>Midea</span><span>Redmond</span><span>Polaris</span>
+    <span>De’Longhi</span><span>Tefal</span><span>Zwilling</span><span>Luminarc</span>
+    <span>Panasonic</span>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="catalog-header">
+    <h2>Каталог техники и посуды</h2>
+    <select class="sort-box" id="sortSelect" onchange="renderFiltered()">
+      <option value="default">Сортировка: по умолчанию</option>
+      <option value="price-asc">Сначала дешевле</option>
+      <option value="price-desc">Сначала дороже</option>
+      <option value="name">По названию</option>
+    </select>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">Все товары</button>
+    <button class="filter-btn" onclick="filterProducts('fridge', this)">Холодильники</button>
+    <button class="filter-btn" onclick="filterProducts('washer', this)">Стиральные машины</button>
+    <button class="filter-btn" onclick="filterProducts('stove', this)">Плиты и духовки</button>
+    <button class="filter-btn" onclick="filterProducts('microwave', this)">Микроволновки</button>
+    <button class="filter-btn" onclick="filterProducts('dishwasher', this)">Посудомойки</button>
+    <button class="filter-btn" onclick="filterProducts('hood', this)">Вытяжки</button>
+    <button class="filter-btn" onclick="filterProducts('coffee', this)">Кофемашины</button>
+    <button class="filter-btn" onclick="filterProducts('kettle', this)">Чайники</button>
+    <button class="filter-btn" onclick="filterProducts('juicer', this)">Соковыжималки</button>
+    <button class="filter-btn" onclick="filterProducts('vacuum', this)">Пылесосы</button>
+    <button class="filter-btn" onclick="filterProducts('blender', this)">Блендеры</button>
+    <button class="filter-btn" onclick="filterProducts('multicooker', this)">Мультиварки</button>
+    <button class="filter-btn" onclick="filterProducts('iron', this)">Утюги</button>
+    <button class="filter-btn" onclick="filterProducts('toaster', this)">Тостеры</button>
+    <button class="filter-btn" onclick="filterProducts('dishes', this)">Посуда</button>
+  </div>
+
+  <div class="brand-filter" id="brandFilter">
+    <button class="brand-btn active" onclick="selectBrand('all', this)">Все бренды</button>
+    <button class="brand-btn" onclick="selectBrand('Smeg', this)">Smeg</button>
+    <button class="brand-btn" onclick="selectBrand('Gorenje', this)">Gorenje</button>
+    <button class="brand-btn" onclick="selectBrand('Bosch', this)">Bosch</button>
+    <button class="brand-btn" onclick="selectBrand('Xiaomi', this)">Xiaomi</button>
+    <button class="brand-btn" onclick="selectBrand('Samsung', this)">Samsung</button>
+    <button class="brand-btn" onclick="selectBrand('LG', this)">LG</button>
+    <button class="brand-btn" onclick="selectBrand('Philips', this)">Philips</button>
+    <button class="brand-btn" onclick="selectBrand('Kitfort', this)">Kitfort</button>
+    <button class="brand-btn" onclick="selectBrand('Midea', this)">Midea</button>
+    <button class="brand-btn" onclick="selectBrand('Redmond', this)">Redmond</button>
+    <button class="brand-btn" onclick="selectBrand('Polaris', this)">Polaris</button>
+    <button class="brand-btn" onclick="selectBrand('De’Longhi', this)">De’Longhi</button>
+    <button class="brand-btn" onclick="selectBrand('Tefal', this)">Tefal</button>
+    <button class="brand-btn" onclick="selectBrand('Zwilling', this)">Zwilling</button>
+    <button class="brand-btn" onclick="selectBrand('Luminarc', this)">Luminarc</button>
+    <button class="brand-btn" onclick="selectBrand('Panasonic', this)">Panasonic</button>
+  </div>
+
+  <div id="catalogContent"></div>
+</section>
+
+<section class="promo">
+  <div class="promo-text">
+    <div class="eyebrow" style="color:var(--gold)">Детали решают всё</div>
+    <h2>Создано для более насыщенных будней</h2>
+    <p>Каждый прибор TAMBRAND проходит многоступенчатый контроль качества, чтобы служить годами и радовать глаз.</p>
+    <a href="#catalog" class="btn-primary" style="background:transparent;color:var(--gold-light);border-color:var(--gold)">Смотреть коллекцию →</a>
+  </div>
+  <div class="promo-img"></div>
+</section>
+
+<footer>
+  <div>
+    <div class="logo" style="margin-bottom:12px">TAMBRAND</div>
+    <p>Премиальная бытовая техника, посуда и аксессуары для кухни. Работаем с лучшими мировыми брендами.</p>
+  </div>
+  <div>
+    <strong>Каталог</strong>
+    <p>Холодильники • Стиральные машины • Плиты • Микроволновки • Посуда</p>
+  </div>
+  <div>
+    <strong>Контакты</strong>
+    <p>+7 (495) 000-00-00<br>hello@tambrand.ru</p>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <div class="modal-head">
+    <h3>Характеристики товара</h3>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3 style="font-size:24px">Корзина TAMBRAND</h3>
+    <button onclick="toggleCart(false)" style="background:none;border:none;font-size:22px;cursor:pointer">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer">
+    <div class="total-row"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+    <div class="payment-methods">
+      <label class="payment-option active" onclick="selectPayment('card', this)">💳 Картой</label>
+      <label class="payment-option" onclick="selectPayment('sbp', this)">⚡ СБП</label>
+    </div>
+    <div class="checkout-form">
+      <input type="text" id="orderName" placeholder="Ваше имя">
+      <input type="tel" id="orderPhone" placeholder="Телефон">
+      <input type="text" id="orderAddress" placeholder="Адрес доставки">
+    </div>
+    <button class="checkout-btn" onclick="submitOrder()">Оформить заказ</button>
+  </div>
+</aside>
+
+<script>
+// Твоя фотография чайника Smeg — только у модели «Чайник Smeg Retro» (id 78)
+const SMEG_KETTLE_IMG = "https://i.ibb.co/KxnF1TX9/IMG-4613.png";
+
+const products = [
+  { id:1, title:"Холодильник Samsung RB34T", brand:"Samsung", cat:"fridge", desc:"Двухкамерный, No Frost, 340 л.", price:69900, img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"340 л","Разморозка":"No Frost","Класс":"A++","Гарантия":"2 года"} },
+  { id:2, title:"Холодильник LG InstaView", brand:"LG", cat:"fridge", desc:"Side-by-Side, 600 л, инверторный.", price:129900, img:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Side-by-Side","Объём":"600 л","Разморозка":"No Frost","Компрессор":"Инверторный","Гарантия":"2 года"} },
+  { id:3, title:"Холодильник Bosch Serie 4", brand:"Bosch", cat:"fridge", desc:"Двухкамерный, 320 л, VitaFresh.", price:74900, img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"320 л","Разморозка":"No Frost","Технология":"VitaFresh","Гарантия":"2 года"} },
+  { id:4, title:"Холодильник Gorenje Retro", brand:"Gorenje", cat:"fridge", desc:"Ретро-стиль, 280 л, No Frost.", price:58900, img:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"280 л","Разморозка":"No Frost","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:5, title:"Холодильник Smeg FAB30", brand:"Smeg", cat:"fridge", desc:"Ретро-дизайн, 280 л, A+++.", price:119900, img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"280 л","Класс":"A+++","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:6, title:"Холодильник Xiaomi Mijia", brand:"Xiaomi", cat:"fridge", desc:"Двухкамерный, 300 л, No Frost.", price:49900, img:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"300 л","Разморозка":"No Frost","Управление":"Mi Home","Гарантия":"2 года"} },
+  { id:7, title:"Морозильник Bosch GSN29", brand:"Bosch", cat:"fridge", desc:"Морозильная камера, 200 л.", price:42900, img:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Морозильник","Объём":"200 л","Разморозка":"No Frost","Класс":"A++","Гарантия":"2 года"} },
+  { id:8, title:"Холодильник Samsung Family Hub", brand:"Samsung", cat:"fridge", desc:"Side-by-Side, 617 л, экран.", price:199900, img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Side-by-Side","Объём":"617 л","Экран":"21.5\"","Разморозка":"No Frost","Гарантия":"2 года"} },
+  { id:9, title:"Холодильник LG DoorCooling", brand:"LG", cat:"fridge", desc:"Двухкамерный, 384 л.", price:89900, img:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"384 л","Технология":"DoorCooling+","Класс":"A++","Гарантия":"2 года"} },
+  { id:10, title:"Холодильник Bosch KGN39", brand:"Bosch", cat:"fridge", desc:"Двухкамерный, 368 л.", price:82900, img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"368 л","Разморозка":"No Frost","Класс":"A++","Гарантия":"2 года"} },
+  { id:11, title:"Холодильник Gorenje NRK", brand:"Gorenje", cat:"fridge", desc:"Двухкамерный, 326 л.", price:62900, img:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"326 л","Разморозка":"No Frost","Класс":"A++","Гарантия":"2 года"} },
+  { id:12, title:"Холодильник Smeg SBS", brand:"Smeg", cat:"fridge", desc:"Side-by-Side, 510 л.", price:219900, img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Side-by-Side","Объём":"510 л","Разморозка":"No Frost","Класс":"A++","Гарантия":"2 года"} },
+  { id:13, title:"Холодильник Xiaomi Pro", brand:"Xiaomi", cat:"fridge", desc:"Двухкамерный, 400 л.", price:59900, img:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"400 л","Управление":"Mi Home","Класс":"A++","Гарантия":"2 года"} },
+  { id:14, title:"Холодильник Midea MRF", brand:"Midea", cat:"fridge", desc:"Двухкамерный, 300 л.", price:39900, img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Двухкамерный","Объём":"300 л","Разморозка":"No Frost","Класс":"A++","Гарантия":"2 года"} },
+  { id:15, title:"Стиральная машина Samsung EcoBubble", brand:"Samsung", cat:"washer", desc:"8 кг, 1400 об/мин, инвертор.", price:44900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"8 кг","Отжим":"1400 об/мин","Тип":"Фронтальная","Двигатель":"Инверторный","Гарантия":"2 года"} },
+  { id:16, title:"Стиральная машина LG AI DD", brand:"LG", cat:"washer", desc:"9 кг, 1400 об/мин, пар.", price:52900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"9 кг","Отжим":"1400 об/мин","Тип":"Фронтальная","Технология":"AI DD","Гарантия":"2 года"} },
+  { id:17, title:"Стиральная машина Bosch Serie 6", brand:"Bosch", cat:"washer", desc:"8 кг, 1200 об/мин, EcoSilence.", price:47900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"8 кг","Отжим":"1200 об/мин","Тип":"Фронтальная","Технология":"EcoSilence","Гарантия":"2 года"} },
+  { id:18, title:"Стиральная машина Gorenje W7543", brand:"Gorenje", cat:"washer", desc:"7 кг, 1400 об/мин.", price:34900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"7 кг","Отжим":"1400 об/мин","Тип":"Фронтальная","Класс":"A+++","Гарантия":"2 года"} },
+  { id:19, title:"Стиральная машина Midea MF100", brand:"Midea", cat:"washer", desc:"10 кг, 1400 об/мин.", price:39900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"10 кг","Отжим":"1400 об/мин","Тип":"Фронтальная","Класс":"A+++","Гарантия":"2 года"} },
+  { id:20, title:"Сушильная машина Samsung DV80", brand:"Samsung", cat:"washer", desc:"Тепловой насос, 8 кг.", price:59900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Сушильная","Загрузка":"8 кг","Технология":"Тепловой насос","Класс":"A++","Гарантия":"2 года"} },
+  { id:21, title:"Стиральная машина LG Steam", brand:"LG", cat:"washer", desc:"10 кг, 1400 об/мин, пар.", price:64900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"10 кг","Отжим":"1400 об/мин","Технология":"Steam","Класс":"A+++","Гарантия":"2 года"} },
+  { id:22, title:"Стиральная машина Bosch Serie 8", brand:"Bosch", cat:"washer", desc:"9 кг, 1400 об/мин.", price:69900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"9 кг","Отжим":"1400 об/мин","Тип":"Фронтальная","Класс":"A+++","Гарантия":"2 года"} },
+  { id:23, title:"Стиральная машина Gorenje SensoCare", brand:"Gorenje", cat:"washer", desc:"9 кг, 1400 об/мин.", price:45900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"9 кг","Отжим":"1400 об/мин","Технология":"SensoCare","Класс":"A+++","Гарантия":"2 года"} },
+  { id:24, title:"Стиральная машина Midea Pro", brand:"Midea", cat:"washer", desc:"12 кг, 1400 об/мин.", price:49900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"12 кг","Отжим":"1400 об/мин","Тип":"Фронтальная","Класс":"A+++","Гарантия":"2 года"} },
+  { id:25, title:"Сушильная машина LG Dryer", brand:"LG", cat:"washer", desc:"Тепловой насос, 9 кг.", price:69900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Сушильная","Загрузка":"9 кг","Технология":"Тепловой насос","Класс":"A++","Гарантия":"2 года"} },
+  { id:26, title:"Стиральная машина Bosch Maxx", brand:"Bosch", cat:"washer", desc:"7 кг, 1000 об/мин.", price:39900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"7 кг","Отжим":"1000 об/мин","Тип":"Фронтальная","Класс":"A++","Гарантия":"2 года"} },
+  { id:27, title:"Стиральная машина Samsung AddWash", brand:"Samsung", cat:"washer", desc:"9 кг, 1400 об/мин, люк.", price:59900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"9 кг","Отжим":"1400 об/мин","Технология":"AddWash","Класс":"A+++","Гарантия":"2 года"} },
+  { id:28, title:"Стиральная машина Smeg WHT", brand:"Smeg", cat:"washer", desc:"8 кг, 1400 об/мин.", price:59900, img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80", specs:{"Загрузка":"8 кг","Отжим":"1400 об/мин","Тип":"Фронтальная","Класс":"A+++","Гарантия":"2 года"} },
+  { id:29, title:"Газовая плита Gorenje K654", brand:"Gorenje", cat:"stove", desc:"4 конфорки, духовка, газ-контроль.", price:39900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Газовая","Конфорки":"4","Духовка":"Есть","Газ-контроль":"Есть","Гарантия":"2 года"} },
+  { id:30, title:"Газовая плита Bosch Serie 4", brand:"Bosch", cat:"stove", desc:"4 конфорки, электроподжиг.", price:54900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Газовая","Конфорки":"4","Поджиг":"Электрический","Духовка":"Газовая","Гарантия":"2 года"} },
+  { id:31, title:"Плита Smeg A1PYID", brand:"Smeg", cat:"stove", desc:"Газовая, 5 конфорок, духовка.", price:189900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Газовая","Конфорки":"5","Духовка":"Электрическая","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:32, title:"Электрическая плита Gorenje EC620", brand:"Gorenje", cat:"stove", desc:"4 конфорки, стеклокерамика.", price:44900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Электрическая","Конфорки":"4","Покрытие":"Стеклокерамика","Духовка":"Есть","Гарантия":"2 года"} },
+  { id:33, title:"Духовой шкаф Bosch HBG", brand:"Bosch", cat:"stove", desc:"Встраиваемый, 71 л, конвекция.", price:49900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Духовой шкаф","Объём":"71 л","Режимы":"Конвекция","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:34, title:"Духовой шкаф Smeg SF460", brand:"Smeg", cat:"stove", desc:"Встраиваемый, 60 л, ретро-дизайн.", price:99900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Духовой шкаф","Объём":"60 л","Стиль":"Ретро","Управление":"Механическое","Гарантия":"2 года"} },
+  { id:35, title:"Газовая плита Gorenje GFM", brand:"Gorenje", cat:"stove", desc:"5 конфорок, духовка.", price:49900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Газовая","Конфорки":"5","Духовка":"Есть","Газ-контроль":"Есть","Гарантия":"2 года"} },
+  { id:36, title:"Плита Bosch Serie 6", brand:"Bosch", cat:"stove", desc:"Газовая, 4 конфорки, стекло.", price:64900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Газовая","Конфорки":"4","Покрытие":"Стекло","Духовка":"Газовая","Гарантия":"2 года"} },
+  { id:37, title:"Плита Smeg TR90", brand:"Smeg", cat:"stove", desc:"Газовая, 5 конфорок, духовка.", price:249900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Газовая","Конфорки":"5","Духовка":"Электрическая","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:38, title:"Электрическая плита Gorenje EC540", brand:"Gorenje", cat:"stove", desc:"4 конфорки, стеклокерамика.", price:39900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Электрическая","Конфорки":"4","Покрытие":"Стеклокерамика","Духовка":"Есть","Гарантия":"2 года"} },
+  { id:39, title:"Духовой шкаф Bosch Serie 8", brand:"Bosch", cat:"stove", desc:"Встраиваемый, 71 л, сенсор.", price:79900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Духовой шкаф","Объём":"71 л","Управление":"Сенсор","Режимы":"Конвекция","Гарантия":"2 года"} },
+  { id:40, title:"Духовой шкаф Gorenje BO", brand:"Gorenje", cat:"stove", desc:"Встраиваемый, 70 л, конвекция.", price:44900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Духовой шкаф","Объём":"70 л","Режимы":"Конвекция","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:41, title:"Газовая плита Bosch Serie 8", brand:"Bosch", cat:"stove", desc:"5 конфорок, духовка, гриль.", price:89900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Газовая","Конфорки":"5","Духовка":"Электрическая","Гриль":"Есть","Гарантия":"2 года"} },
+  { id:42, title:"Плита Smeg SSA91", brand:"Smeg", cat:"stove", desc:"Газовая, 5 конфорок, ретро.", price:159900, img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Газовая","Конфорки":"5","Духовка":"Электрическая","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:43, title:"Микроволновка Samsung MS23", brand:"Samsung", cat:"microwave", desc:"23 л, 800 Вт, гриль.", price:12900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"23 л","Мощность":"800 Вт","Гриль":"Есть","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:44, title:"Микроволновка LG NeoChef", brand:"LG", cat:"microwave", desc:"25 л, 1000 Вт, инвертор.", price:15900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"25 л","Мощность":"1000 Вт","Технология":"Инвертор","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:45, title:"Микроволновка Panasonic NN", brand:"Panasonic", cat:"microwave", desc:"27 л, 1000 Вт, гриль.", price:18900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"27 л","Мощность":"1000 Вт","Гриль":"Есть","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:46, title:"Микроволновка Midea MM20", brand:"Midea", cat:"microwave", desc:"20 л, 700 Вт.", price:8900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"20 л","Мощность":"700 Вт","Гриль":"Нет","Управление":"Механическое","Гарантия":"2 года"} },
+  { id:47, title:"Микроволновка Samsung MS28", brand:"Samsung", cat:"microwave", desc:"28 л, 900 Вт.", price:14900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"28 л","Мощность":"900 Вт","Гриль":"Есть","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:48, title:"Микроволновка LG MK", brand:"LG", cat:"microwave", desc:"20 л, 700 Вт.", price:9900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"20 л","Мощность":"700 Вт","Гриль":"Нет","Управление":"Механическое","Гарантия":"2 года"} },
+  { id:49, title:"Микроволновка Panasonic NN-CD", brand:"Panasonic", cat:"microwave", desc:"27 л, 1000 Вт, гриль.", price:21900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"27 л","Мощность":"1000 Вт","Гриль":"Есть","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:50, title:"Микроволновка Midea MM25", brand:"Midea", cat:"microwave", desc:"25 л, 900 Вт.", price:11900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"25 л","Мощность":"900 Вт","Гриль":"Есть","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:51, title:"Микроволновка Smeg SF", brand:"Smeg", cat:"microwave", desc:"25 л, 900 Вт, ретро.", price:39900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"25 л","Мощность":"900 Вт","Стиль":"Ретро","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:52, title:"Микроволновка Bosch Serie 4", brand:"Bosch", cat:"microwave", desc:"25 л, 900 Вт, гриль.", price:19900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Объём":"25 л","Мощность":"900 Вт","Гриль":"Есть","Управление":"Сенсор","Гарантия":"2 года"} },
+  { id:53, title:"Посудомойка Bosch SMS46", brand:"Bosch", cat:"dishwasher", desc:"13 комплектов, 60 см.", price:59900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Вместимость":"13 комплектов","Ширина":"60 см","Класс":"A++","Уровень шума":"44 дБ","Гарантия":"2 года"} },
+  { id:54, title:"Посудомойка Samsung DW60", brand:"Samsung", cat:"dishwasher", desc:"14 комплектов, 60 см.", price:54900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Вместимость":"14 комплектов","Ширина":"60 см","Класс":"A++","Уровень шума":"42 дБ","Гарантия":"2 года"} },
+  { id:55, title:"Посудомойка Midea MFD45", brand:"Midea", cat:"dishwasher", desc:"12 комплектов, 60 см.", price:39900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Вместимость":"12 комплектов","Ширина":"60 см","Класс":"A++","Уровень шума":"46 дБ","Гарантия":"2 года"} },
+  { id:56, title:"Посудомойка Bosch Serie 6", brand:"Bosch", cat:"dishwasher", desc:"14 комплектов, 60 см.", price:69900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Вместимость":"14 комплектов","Ширина":"60 см","Класс":"A+++","Уровень шума":"42 дБ","Гарантия":"2 года"} },
+  { id:57, title:"Посудомойка LG QuadWash", brand:"LG", cat:"dishwasher", desc:"14 комплектов, 60 см.", price:64900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Вместимость":"14 комплектов","Ширина":"60 см","Технология":"QuadWash","Класс":"A++","Гарантия":"2 года"} },
+  { id:58, title:"Посудомойка Gorenje GV", brand:"Gorenje", cat:"dishwasher", desc:"13 комплектов, 60 см.", price:49900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Вместимость":"13 комплектов","Ширина":"60 см","Класс":"A++","Уровень шума":"44 дБ","Гарантия":"2 года"} },
+  { id:59, title:"Посудомойка Midea Pro", brand:"Midea", cat:"dishwasher", desc:"14 комплектов, 60 см.", price:44900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Вместимость":"14 комплектов","Ширина":"60 см","Класс":"A++","Уровень шума":"44 дБ","Гарантия":"2 года"} },
+  { id:60, title:"Посудомойка Bosch Serie 8", brand:"Bosch", cat:"dishwasher", desc:"14 комплектов, 60 см.", price:79900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Вместимость":"14 комплектов","Ширина":"60 см","Класс":"A+++","Уровень шума":"40 дБ","Гарантия":"2 года"} },
+  { id:61, title:"Вытяжка Bosch DWP64", brand:"Bosch", cat:"hood", desc:"Купольная, 60 см, 700 м³/ч.", price:29900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Купольная","Ширина":"60 см","Производительность":"700 м³/ч","Уровень шума":"52 дБ","Гарантия":"2 года"} },
+  { id:62, title:"Вытяжка Gorenje TH60", brand:"Gorenje", cat:"hood", desc:"Встраиваемая, 60 см.", price:19900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Встраиваемая","Ширина":"60 см","Производительность":"600 м³/ч","Уровень шума":"54 дБ","Гарантия":"2 года"} },
+  { id:63, title:"Вытяжка Bosch Serie 4", brand:"Bosch", cat:"hood", desc:"Наклонная, 60 см.", price:34900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Наклонная","Ширина":"60 см","Производительность":"700 м³/ч","Уровень шума":"50 дБ","Гарантия":"2 года"} },
+  { id:64, title:"Вытяжка Gorenje DH", brand:"Gorenje", cat:"hood", desc:"Купольная, 60 см.", price:24900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Купольная","Ширина":"60 см","Производительность":"650 м³/ч","Уровень шума":"52 дБ","Гарантия":"2 года"} },
+  { id:65, title:"Вытяжка Midea MH", brand:"Midea", cat:"hood", desc:"Встраиваемая, 60 см.", price:14900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Встраиваемая","Ширина":"60 см","Производительность":"550 м³/ч","Уровень шума":"55 дБ","Гарантия":"2 года"} },
+  { id:66, title:"Вытяжка Bosch Serie 6", brand:"Bosch", cat:"hood", desc:"Купольная, 90 см.", price:44900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Купольная","Ширина":"90 см","Производительность":"800 м³/ч","Уровень шума":"50 дБ","Гарантия":"2 года"} },
+  { id:67, title:"Вытяжка Gorenje Slim", brand:"Gorenje", cat:"hood", desc:"Наклонная, 60 см.", price:27900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Наклонная","Ширина":"60 см","Производительность":"650 м³/ч","Уровень шума":"51 дБ","Гарантия":"2 года"} },
+  { id:68, title:"Вытяжка Smeg KTS", brand:"Smeg", cat:"hood", desc:"Ретро, 60 см.", price:59900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Купольная","Ширина":"60 см","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:69, title:"Кофемашина De’Longhi Magnifica S", brand:"De’Longhi", cat:"coffee", desc:"Автоматическая, 15 бар.", price:54900, img:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Автоматическая","Мощность":"1450 Вт","Давление":"15 бар","Объём":"1.8 л","Гарантия":"2 года"} },
+  { id:70, title:"Кофемашина Smeg Espresso", brand:"Smeg", cat:"coffee", desc:"Рожковая, 15 бар.", price:64900, img:"https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Рожковая","Мощность":"1350 Вт","Давление":"15 бар","Капучинатор":"Ручной","Гарантия":"2 года"} },
+  { id:71, title:"Кофемашина De’Longhi Dinamica", brand:"De’Longhi", cat:"coffee", desc:"Автоматическая, 15 бар.", price:79900, img:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Автоматическая","Мощность":"1450 Вт","Давление":"15 бар","Объём":"1.8 л","Гарантия":"2 года"} },
+  { id:72, title:"Кофемашина Philips Series 3200", brand:"Philips", cat:"coffee", desc:"Автоматическая, 15 бар.", price:49900, img:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Автоматическая","Мощность":"1500 Вт","Давление":"15 бар","Объём":"1.8 л","Гарантия":"2 года"} },
+  { id:73, title:"Кофемашина Bosch VeroCafe", brand:"Bosch", cat:"coffee", desc:"Автоматическая, 15 бар.", price:69900, img:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Автоматическая","Мощность":"1600 Вт","Давление":"15 бар","Объём":"1.8 л","Гарантия":"2 года"} },
+  { id:74, title:"Кофемашина Smeg Retro", brand:"Smeg", cat:"coffee", desc:"Рожковая, ретро-дизайн.", price:89900, img:"https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Рожковая","Мощность":"1350 Вт","Давление":"15 бар","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:75, title:"Кофемашина Philips LatteGo", brand:"Philips", cat:"coffee", desc:"Автоматическая, 15 бар.", price:59900, img:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Автоматическая","Мощность":"1500 Вт","Давление":"15 бар","Технология":"LatteGo","Гарантия":"2 года"} },
+  { id:76, title:"Кофемашина Xiaomi Smart", brand:"Xiaomi", cat:"coffee", desc:"Автоматическая, 15 бар.", price:39900, img:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Автоматическая","Мощность":"1350 Вт","Давление":"15 бар","Управление":"Mi Home","Гарантия":"2 года"} },
+  { id:77, title:"Электрочайник Bosch Styline", brand:"Bosch", cat:"kettle", desc:"1.7 л, 2400 Вт.", price:6900, img:"https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Электрочайник","Мощность":"2400 Вт","Объём":"1.7 л","Материал":"Нержавеющая сталь","Гарантия":"2 года"} },
+  { id:78, title:"Чайник Smeg Retro", brand:"Smeg", cat:"kettle", desc:"1.7 л, ретро-стиль.", price:15900, img:SMEG_KETTLE_IMG, specs:{"Тип":"Электрочайник","Мощность":"2400 Вт","Объём":"1.7 л","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:79, title:"Электрочайник Philips Eco", brand:"Philips", cat:"kettle", desc:"1.5 л, 2000 Вт.", price:5900, img:"https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Электрочайник","Мощность":"2000 Вт","Объём":"1.5 л","Особенности":"Эко-режим","Гарантия":"2 года"} },
+  { id:80, title:"Электрочайник Xiaomi Mi Kettle", brand:"Xiaomi", cat:"kettle", desc:"1.5 л, 1800 Вт.", price:4900, img:"https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Электрочайник","Мощность":"1800 Вт","Объём":"1.5 л","Материал":"Нержавеющая сталь","Гарантия":"2 года"} },
+  { id:81, title:"Электрочайник Gorenje K", brand:"Gorenje", cat:"kettle", desc:"1.7 л, 2200 Вт.", price:5900, img:"https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Электрочайник","Мощность":"2200 Вт","Объём":"1.7 л","Материал":"Нержавеющая сталь","Гарантия":"2 года"} },
+  { id:82, title:"Электрочайник Kitfort KT", brand:"Kitfort", cat:"kettle", desc:"1.7 л, 2200 Вт.", price:4500, img:"https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Электрочайник","Мощность":"2200 Вт","Объём":"1.7 л","Материал":"Стекло","Гарантия":"2 года"} },
+  { id:83, title:"Чайник Smeg KLF", brand:"Smeg", cat:"kettle", desc:"1.7 л, ретро.", price:17900, img:"https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Электрочайник","Мощность":"2400 Вт","Объём":"1.7 л","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:84, title:"Электрочайник Polaris PWK", brand:"Polaris", cat:"kettle", desc:"1.7 л, 2200 Вт.", price:4200, img:"https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Электрочайник","Мощность":"2200 Вт","Объём":"1.7 л","Материал":"Нержавеющая сталь","Гарантия":"2 года"} },
+  { id:85, title:"Соковыжималка Kitfort KT-1104", brand:"Kitfort", cat:"juicer", desc:"Шнековая, 300 Вт.", price:18900, img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Шнековая","Мощность":"300 Вт","Скорость":"65 об/мин","Объём":"800 мл","Гарантия":"2 года"} },
+  { id:86, title:"Соковыжималка Smeg Citrus", brand:"Smeg", cat:"juicer", desc:"Цитрусовая, 800 мл.", price:11900, img:"https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Цитрусовая","Мощность":"800 Вт","Объём":"800 мл","Материал":"Нержавеющая сталь","Гарантия":"2 года"} },
+  { id:87, title:"Соковыжималка Xiaomi Juicer", brand:"Xiaomi", cat:"juicer", desc:"Шнековая, компактная.", price:13900, img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Шнековая","Мощность":"300 Вт","Скорость":"50 об/мин","Объём":"600 мл","Гарантия":"2 года"} },
+  { id:88, title:"Соковыжималка Bosch VitaPress", brand:"Bosch", cat:"juicer", desc:"Шнековая, 400 Вт.", price:22900, img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Шнековая","Мощность":"400 Вт","Скорость":"60 об/мин","Объём":"800 мл","Гарантия":"2 года"} },
+  { id:89, title:"Соковыжималка Philips Avance", brand:"Philips", cat:"juicer", desc:"Центробежная, 1000 Вт.", price:15900, img:"https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Центробежная","Мощность":"1000 Вт","Объём":"1.5 л","Гарантия":"2 года"} },
+  { id:90, title:"Пылесос Samsung Jet 90", brand:"Samsung", cat:"vacuum", desc:"Беспроводной, 60 мин.", price:44900, img:"https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Беспроводной","Время работы":"60 мин","Мощность":"210 Вт","Фильтр":"HEPA 13","Гарантия":"2 года"} },
+  { id:91, title:"Пылесос Xiaomi Cleaner X", brand:"Xiaomi", cat:"vacuum", desc:"Робот-пылесос, влажная уборка.", price:32900, img:"https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Робот-пылесос","Время работы":"120 мин","Всасывание":"4000 Па","Уборка":"Сухая и влажная","Гарантия":"2 года"} },
+  { id:92, title:"Пылесос Bosch Unlimited", brand:"Bosch", cat:"vacuum", desc:"Беспроводной, 60 мин.", price:38900, img:"https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Беспроводной","Время работы":"60 мин","Мощность":"300 Вт","Фильтр":"HEPA","Гарантия":"2 года"} },
+  { id:93, title:"Пылесос Samsung Jet 75", brand:"Samsung", cat:"vacuum", desc:"Беспроводной, 60 мин.", price:39900, img:"https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Беспроводной","Время работы":"60 мин","Мощность":"200 Вт","Фильтр":"HEPA 13","Гарантия":"2 года"} },
+  { id:94, title:"Пылесос Xiaomi Robot", brand:"Xiaomi", cat:"vacuum", desc:"Робот-пылесос, лидар.", price:44900, img:"https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Робот-пылесос","Время работы":"150 мин","Всасывание":"5000 Па","Уборка":"Сухая и влажная","Гарантия":"2 года"} },
+  { id:95, title:"Пылесос LG CordZero", brand:"LG", cat:"vacuum", desc:"Беспроводной, 80 мин.", price:49900, img:"https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Беспроводной","Время работы":"80 мин","Мощность":"250 Вт","Фильтр":"HEPA","Гарантия":"2 года"} },
+  { id:96, title:"Пылесос Midea Wireless", brand:"Midea", cat:"vacuum", desc:"Беспроводной, 45 мин.", price:24900, img:"https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Беспроводной","Время работы":"45 мин","Мощность":"180 Вт","Фильтр":"HEPA","Гарантия":"2 года"} },
+  { id:97, title:"Пылесос Bosch Serie 4", brand:"Bosch", cat:"vacuum", desc:"С мешком, 850 Вт.", price:22900, img:"https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"С мешком","Мощность":"850 Вт","Объём":"4 л","Фильтр":"HEPA","Гарантия":"2 года"} },
+  { id:98, title:"Блендер Philips Avance", brand:"Philips", cat:"blender", desc:"Мощность 1200 Вт, стакан.", price:9900, img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Стационарный","Мощность":"1200 Вт","Объём":"2 л","Режимы":"5","Гарантия":"2 года"} },
+  { id:99, title:"Блендер Bosch VitaPower", brand:"Bosch", cat:"blender", desc:"Мощность 1000 Вт.", price:11900, img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Стационарный","Мощность":"1000 Вт","Объём":"2 л","Режимы":"4","Гарантия":"2 года"} },
+  { id:100, title:"Блендер Kitfort KT", brand:"Kitfort", cat:"blender", desc:"Мощность 1200 Вт.", price:7900, img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Стационарный","Мощность":"1200 Вт","Объём":"1.5 л","Режимы":"3","Гарантия":"2 года"} },
+  { id:101, title:"Блендер Xiaomi Mi", brand:"Xiaomi", cat:"blender", desc:"Мощность 1000 Вт.", price:8900, img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Стационарный","Мощность":"1000 Вт","Объём":"1.5 л","Режимы":"4","Гарантия":"2 года"} },
+  { id:102, title:"Блендер Redmond RHB", brand:"Redmond", cat:"blender", desc:"Мощность 1000 Вт.", price:6900, img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Стационарный","Мощность":"1000 Вт","Объём":"1.5 л","Режимы":"4","Гарантия":"2 года"} },
+  { id:103, title:"Мультиварка Redmond RMC", brand:"Redmond", cat:"multicooker", desc:"5 л, 30 программ.", price:11900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Мультиварка","Объём":"5 л","Программы":"30","Мощность":"900 Вт","Гарантия":"2 года"} },
+  { id:104, title:"Мультиварка Polaris PMC", brand:"Polaris", cat:"multicooker", desc:"5 л, 25 программ.", price:9900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Мультиварка","Объём":"5 л","Программы":"25","Мощность":"850 Вт","Гарантия":"2 года"} },
+  { id:105, title:"Мультиварка Kitfort KT", brand:"Kitfort", cat:"multicooker", desc:"6 л, 40 программ.", price:13900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Мультиварка","Объём":"6 л","Программы":"40","Мощность":"1000 Вт","Гарантия":"2 года"} },
+  { id:106, title:"Мультиварка Redmond Pro", brand:"Redmond", cat:"multicooker", desc:"6 л, 40 программ.", price:15900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Мультиварка","Объём":"6 л","Программы":"40","Мощность":"1000 Вт","Гарантия":"2 года"} },
+  { id:107, title:"Мультиварка Polaris Pro", brand:"Polaris", cat:"multicooker", desc:"6 л, 30 программ.", price:12900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Мультиварка","Объём":"6 л","Программы":"30","Мощность":"950 Вт","Гарантия":"2 года"} },
+  { id:108, title:"Утюг Polaris PIR", brand:"Polaris", cat:"iron", desc:"Пар 240 г, керамика.", price:4900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Утюг","Мощность":"2400 Вт","Пар":"240 г/мин","Подошва":"Керамика","Гарантия":"2 года"} },
+  { id:109, title:"Утюг Philips Azur", brand:"Philips", cat:"iron", desc:"Пар 260 г, керамика.", price:7900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Утюг","Мощность":"2600 Вт","Пар":"260 г/мин","Подошва":"Керамика","Гарантия":"2 года"} },
+  { id:110, title:"Утюг Bosch Sensixx", brand:"Bosch", cat:"iron", desc:"Пар 280 г, керамика.", price:9900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Утюг","Мощность":"2800 Вт","Пар":"280 г/мин","Подошва":"Керамика","Гарантия":"2 года"} },
+  { id:111, title:"Утюг Redmond RI", brand:"Redmond", cat:"iron", desc:"Пар 220 г.", price:3900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Утюг","Мощность":"2200 Вт","Пар":"220 г/мин","Подошва":"Керамика","Гарантия":"2 года"} },
+  { id:112, title:"Утюг Polaris Pro", brand:"Polaris", cat:"iron", desc:"Пар 250 г.", price:5900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Утюг","Мощность":"2500 Вт","Пар":"250 г/мин","Подошва":"Керамика","Гарантия":"2 года"} },
+  { id:113, title:"Тостер Bosch TAT", brand:"Bosch", cat:"toaster", desc:"2 отделения, 900 Вт.", price:4900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Тостер","Мощность":"900 Вт","Отделения":"2","Режимы":"3","Гарантия":"2 года"} },
+  { id:114, title:"Тостер Smeg TSF", brand:"Smeg", cat:"toaster", desc:"2 отделения, ретро.", price:11900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Тостер","Мощность":"900 Вт","Отделения":"2","Стиль":"Ретро","Гарантия":"2 года"} },
+  { id:115, title:"Тостер Philips HD", brand:"Philips", cat:"toaster", desc:"2 отделения, 800 Вт.", price:3900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Тостер","Мощность":"800 Вт","Отделения":"2","Режимы":"3","Гарантия":"2 года"} },
+  { id:116, title:"Тостер Redmond RT", brand:"Redmond", cat:"toaster", desc:"2 отделения, 850 Вт.", price:2900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Тостер","Мощность":"850 Вт","Отделения":"2","Режимы":"3","Гарантия":"2 года"} },
+  { id:117, title:"Сковорода Tefal Ingenio", brand:"Tefal", cat:"dishes", desc:"26 см, антипригарное покрытие.", price:8900, img:"https://images.unsplash.com/photo-1584990347449-a2d4c2c2d1e3?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Сковорода","Диаметр":"26 см","Материал":"Алюминий","Покрытие":"Антипригарное","Гарантия":"2 года"} },
+  { id:118, title:"Набор ножей Zwilling Pro", brand:"Zwilling", cat:"dishes", desc:"5 предметов, немецкая сталь.", price:14900, img:"https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Набор ножей","Количество":"5 предметов","Материал":"Немецкая сталь","Твёрдость":"56 HRC","Гарантия":"2 года"} },
+  { id:119, title:"Кастрюля Bosch Signature", brand:"Bosch", cat:"dishes", desc:"Нержавеющая сталь, 4 л.", price:16900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Кастрюля","Объём":"4 л","Материал":"Нержавеющая сталь","Крышка":"Стекло","Гарантия":"2 года"} },
+  { id:120, title:"Сервиз фарфоровый Gorenje", brand:"Gorenje", cat:"dishes", desc:"12 персон, ручная роспись.", price:22900, img:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Сервиз","Персон":"12","Материал":"Фарфор","Декорация":"Ручная роспись","Гарантия":"2 года"} },
+  { id:121, title:"Бокалы для вина Luminarc", brand:"Luminarc", cat:"dishes", desc:"Стекло, набор 6 шт.", price:9900, img:"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Бокалы","Количество":"6 шт","Материал":"Стекло","Объём":"450 мл","Гарантия":"2 года"} },
+  { id:122, title:"Сковорода Tefal Pro", brand:"Tefal", cat:"dishes", desc:"28 см, титан.", price:12900, img:"https://images.unsplash.com/photo-1584990347449-a2d4c2c2d1e3?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Сковорода","Диаметр":"28 см","Покрытие":"Титан","Гарантия":"2 года"} },
+  { id:123, title:"Набор ножей Zwilling Twin", brand:"Zwilling", cat:"dishes", desc:"6 предметов.", price:19900, img:"https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Набор ножей","Количество":"6 предметов","Материал":"Немецкая сталь","Гарантия":"2 года"} },
+  { id:124, title:"Кастрюля Tefal", brand:"Tefal", cat:"dishes", desc:"Нержавеющая сталь, 5 л.", price:14900, img:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Кастрюля","Объём":"5 л","Материал":"Нержавеющая сталь","Гарантия":"2 года"} },
+  { id:125, title:"Сервиз Luminarc", brand:"Luminarc", cat:"dishes", desc:"6 персон, стекло.", price:12900, img:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Сервиз","Персон":"6","Материал":"Стекло","Гарантия":"2 года"} },
+  { id:126, title:"Бокалы Luminarc Pro", brand:"Luminarc", cat:"dishes", desc:"6 шт, хрусталь.", price:14900, img:"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80", specs:{"Тип":"Бокалы","Количество":"6 шт","Материал":"Хрусталь","Гарантия":"2 года"} }
+];
+
+const categoryNames = {
+  fridge: "Холодильники",
+  washer: "Стиральные машины",
+  stove: "Плиты и духовки",
+  microwave: "Микроволновки",
+  dishwasher: "Посудомоечные машины",
+  hood: "Вытяжки",
+  coffee: "Кофемашины",
+  kettle: "Электрочайники",
+  juicer: "Соковыжималки",
+  vacuum: "Пылесосы",
+  blender: "Блендеры",
+  multicooker: "Мультиварки",
+  iron: "Утюги",
+  toaster: "Тостеры",
+  dishes: "Посуда"
+};
+
+let cart = [];
+let currentFilter = 'all';
+let currentBrand = 'all';
+let selectedPayment = 'card';
+
+function getFilteredList() {
+  let list = [...products];
+  if (currentFilter !== 'all') list = list.filter(p => p.cat === currentFilter);
+  if (currentBrand !== 'all') list = list.filter(p => p.brand === currentBrand);
+
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (q) list = list.filter(p => (p.title + ' ' + p.brand + ' ' + p.desc).toLowerCase().includes(q));
+
+  const sort = document.getElementById('sortSelect').value;
+  if (sort === 'price-asc') list.sort((a,b) => a.price - b.price);
+  if (sort === 'price-desc') list.sort((a,b) => b.price - a.price);
+  if (sort === 'name') list.sort((a,b) => a.title.localeCompare(b.title, 'ru'));
+  return list;
+}
+
+function renderFiltered() {
+  const container = document.getElementById('catalogContent');
+  const list = getFilteredList();
+  if (list.length === 0) {
+    container.innerHTML = '<p style="color:#6E6A63">Ничего не найдено. Попробуйте изменить запрос.</p>';
+    return;
+  }
+
+  const grouped = {};
+  list.forEach(p => {
+    if (!grouped[p.cat]) grouped[p.cat] = [];
+    grouped[p.cat].push(p);
+  });
+
+  let html = '';
+  Object.keys(grouped).forEach(cat => {
+    const catProducts = grouped[cat];
+    html += `
+      <div class="category-section">
+        <h3 class="category-title">${categoryNames[cat] || cat}</h3>
+        <div class="product-grid">
+          ${catProducts.map(p => `
+            <div class="product-card" onclick="openModal(${p.id})">
+              <div class="product-img" style="background-image:url('${p.img}')">
+                <span class="brand-tag">${p.brand}</span>
+              </div>
+              <div class="product-info">
+                <h3>${p.title}</h3>
+                <p>${p.desc}</p>
+                <div class="product-bottom">
+                  <span class="price">${p.price.toLocaleString('ru-RU')} ₽</span>
+                  <button class="add-btn" onclick="event.stopPropagation(); addToCart(${p.id})">+</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function filterProducts(cat, btn) {
+  currentFilter = cat;
+  renderFiltered();
+  if (btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+}
+
+function selectBrand(brand, btn) {
+  currentBrand = brand;
+  renderFiltered();
+  if (btn) {
+    document.querySelectorAll('.brand-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+function scrollToCatalog() {
+  document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+}
+
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const specsRows = Object.entries(p.specs).map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-top">
+      <div class="modal-img" style="background-image:url('${p.img}')"></div>
+      <div class="modal-desc">
+        <span class="brand-tag-static">${p.brand}</span>
+        <h2>${p.title}</h2>
+        <p>${p.desc}</p>
+        <div class="modal-price">${p.price.toLocaleString('ru-RU')} ₽</div>
+        <button class="modal-add-btn" onclick="addToCart(${p.id}); closeModal();">В корзину</button>
+      </div>
+    </div>
+    <div class="specs-title">Характеристики</div>
+    <table class="specs-table">${specsRows}</table>
+  `;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function addToCart(id) {
+  const item = products.find(p => p.id === id);
+  cart.push(item);
+  updateCart();
+  toggleCart(true);
+}
+
+function updateCart() {
+  const count = cart.length;
+  document.getElementById('cartCount').textContent = count;
+  const body = document.getElementById('cartBody');
+  if (count === 0) {
+    body.innerHTML = '<p style="color:#6E6A63">Корзина пока пуста. Добавьте что-нибудь из каталога.</p>';
+    document.getElementById('cartTotal').textContent = '0 ₽';
+    return;
+  }
+  body.innerHTML = cart.map((item, idx) => `
+    <div class="cart-item">
+      <div>
+        <strong>${item.title}</strong><br>
+        <span style="color:#6E6A63">${item.brand}</span>
+      </div>
+      <div style="text-align:right">
+        <div>${item.price.toLocaleString('ru-RU')} ₽</div>
+        <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#9A7B3F;cursor:pointer;font-size:12px">Удалить</button>
+      </div>
+    </div>
+  `).join('');
+  const total = cart.reduce((s, i) => s + i.price, 0);
+  document.getElementById('cartTotal').textContent = total.toLocaleString('ru-RU') + ' ₽';
+}
+
+function removeFromCart(idx) { cart.splice(idx, 1); updateCart(); }
+
+function toggleCart(open) {
+  document.getElementById('cartDrawer').classList.toggle('open', open);
+  document.getElementById('cartOverlay').classList.toggle('open', open);
+}
+
+function selectPayment(method, el) {
+  selectedPayment = method;
+  document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function submitOrder() {
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  const address = document.getElementById('orderAddress').value.trim();
+  if (!name || !phone || !address) {
+    alert('Пожалуйста, заполните все поля для оформления заказа.');
+    return;
+  }
+  if (cart.length === 0) {
+    alert('Корзина пуста.');
+    return;
+  }
+  const payLabel = selectedPayment === 'card' ? 'банковской картой' : 'через СБП';
+  alert(`Спасибо, ${name}! Заказ в TAMBRAND оформлен на сумму ${cart.reduce((s,i)=>s+i.price,0).toLocaleString('ru-RU')} ₽. Способ оплаты: ${payLabel}. Мы свяжемся с вами по телефону ${phone}.`);
+  cart = [];
+  updateCart();
+  toggleCart(false);
+}
+
+renderFiltered();
+updateCart();
+</script>
+</body>
+</html>
